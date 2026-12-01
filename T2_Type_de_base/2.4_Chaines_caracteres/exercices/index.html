@@ -5683,28 +5683,35 @@
 </div>
 <div class="admonition example">
 <p class="admonition-title">Exercice 3</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Enoncé</label><label for="__tabbed_3_2">Correction</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Enoncé</label><label for="__tabbed_3_2">Correction</label><label for="__tabbed_3_3">Correction avec slicing</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Un nombre est un palindrome s'il s'écrit de la même manière de gauche à droite ou de droite à gauche. Exemple : 12521.<br />
-Ecrire une fonction <strong>est_palindrome</strong> prenant en paramètre un nombre et renvoyant <strong><em>True</em></strong> ou <strong><em>False</em></strong> selon que c'est un palindrom ou non.</p>
-<p><div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">est_palindrome</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<p>Un mot est un palindrome s'il s'écrit de la même manière de gauche à droite ou de droite à gauche. Exemple : laval ou ressasser.<br />
+Ecrire une fonction <strong>est_palindrome</strong> prenant en paramètre un mot et renvoyant <code>True</code> ou <code>False</code> selon que c'est un palindrom ou non.</p>
+<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">est_palindrome</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
     <span class="c1"># YOUR CODE HERE</span>
+
+<span class="k">assert</span> <span class="n">palindrome</span><span class="p">(</span><span class="s2">"LavaL"</span><span class="p">)</span> <span class="o">==</span> <span class="kc">True</span>
+<span class="k">assert</span> <span class="n">palindrome</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">)</span> <span class="o">==</span> <span class="kc">False</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">assert</span> <span class="n">est_palindrome</span><span class="p">(</span><span class="mi">12521</span><span class="p">)</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">est_palindrome</span><span class="p">(</span><span class="mi">12520</span><span class="p">)</span>
-</code></pre></div></p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">est_palindrome</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-    <span class="n">chaine</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">chaine</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">chaine</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">chaine</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">chaine</span><span class="p">)</span><span class="o">-</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="p">:</span>
-            <span class="n">pal</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="k">else</span> <span class="p">:</span> 
-            <span class="n">pal</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="k">break</span>
-    <span class="k">return</span> <span class="n">pal</span>
+<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">palindrome</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="p">:</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">)</span> <span class="p">:</span>
+        <span class="k">if</span> <span class="n">ch</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ch</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="o">-</span><span class="n">i</span><span class="p">]</span> <span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="k">assert</span> <span class="n">palindrome</span><span class="p">(</span><span class="s2">"LavaL"</span><span class="p">)</span> <span class="o">==</span> <span class="kc">True</span>
+<span class="k">assert</span> <span class="n">palindrome</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">)</span> <span class="o">==</span> <span class="kc">False</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">palindrome</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="p">:</span>
+    <span class="k">return</span> <span class="n">ch</span><span class="o">==</span><span class="n">ch</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="k">assert</span> <span class="n">palindrome</span><span class="p">(</span><span class="s2">"LavaL"</span><span class="p">)</span> <span class="o">==</span> <span class="kc">True</span>
+<span class="k">assert</span> <span class="n">palindrome</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">)</span> <span class="o">==</span> <span class="kc">False</span>
 </code></pre></div>
 </div>
 </div>
